@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01T05:13:04.205040Z",
+  "_captured_run_id": "r_980fc928e442452cbedc4b3ea646a3e3",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set SCD.CARDIOMYOPATHY has 3 observations and 3 variables.",
+    "NOTE: The data set WORK.KIDS19_M has 7 observations and 26 variables.",
+    "NOTE: The data set SCD.TRANSITION20_M has 6 observations and 26 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

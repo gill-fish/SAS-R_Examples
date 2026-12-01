@@ -1,0 +1,393 @@
+                                                   The Jenner System               05:13 Tuesday, December 1, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.MATCH             Observations          10
+                          Member Type          DATA                   Variables             21
+                          Engine               PARQUET                Indexes               0
+                          Created              12/01/2026 05:13:03    Deleted Observations  0
+                          Last Modified        12/01/2026 05:13:03    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                           Engine/Host Dependent Information
+
+Filename           /tmp/work/r_980fc928e442452cbedc4b3ea646a3e3/work/2794e925-3ea1-4a8a-a131-5a07baed1eed/match.parquet
+Release Created    1.5.131
+Host Created       LINUX
+Inode Number       9241543
+Access Permission  rw-r--r--
+File Size (bytes)  13619
+
+
+                                              Variables in Creation Order
+
+                                 #    Variable                    Type    Len    Format
+
+                                 1    patient_id                  Num       8
+                                 2    cardiomyopathy              Num       8
+                                 3    cardiomyopathy_d            Num       8    DATE9.
+                                 4    chronic_kidney_disease      Num       8
+                                 5    chronic_kidney_disease_d    Num       8    DATE9.
+                                 6    dysrhythmia                 Num       8
+                                 7    dysrhythmia_d               Num       8    DATE9.
+                                 8    heart_failure               Num       8
+                                 9    heart_failure_d             Num       8    DATE9.
+                                10    hematuria                   Num       8
+                                11    hematuria_d                 Num       8    DATE9.
+                                12    hemodialysis                Num       8
+                                13    hemodialysis_d              Num       8    DATE9.
+                                14    long_qt                     Num       8
+                                15    long_qt_d                   Num       8    DATE9.
+                                16    proteinuria                 Num       8
+                                17    proteinuria_d               Num       8    DATE9.
+                                18    pulmonary_fibrosis          Num       8
+                                19    pulmonary_fibrosis_d        Num       8    DATE9.
+                                20    pulmonary_hypertension      Num       8
+                                21    pulmonary_hypertension_d    Num       8    DATE9.
+
+                                                       kid19 freq                  05:13 Tuesday, December 1, 2026     2
+
+                                                   The FREQ Procedure
+
+                                                               Cumulative    Cumulative
+                              sex    Frequency    Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              F              2     28.57            2        28.57
+                              M              5     71.43            7       100.00
+
+                                                                Cumulative    Cumulative
+                             race     Frequency    Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             Asian            2     28.57            2        28.57
+                             Black            2     28.57            4        57.14
+                             White            3     42.86            7       100.00
+
+                                                               Cumulative    Cumulative
+                             age     Frequency    Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             0-17            4     57.14            4        57.14
+                             18+             3     42.86            7       100.00
+
+                                                                    Cumulative    Cumulative
+                        cardiomyopathy    Frequency    Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        0                         2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                        Cumulative    Cumulative
+                    chronic_kidney_disease    Frequency    Percent     Frequency      Percent
+                    -------------------------------------------------------------------------------
+                    0                                 2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                          dysrhythmia    Frequency    Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          0                      2     66.67            2        66.67
+                          1                      1     33.33            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                    Cumulative    Cumulative
+                         heart_failure    Frequency    Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                         0                        1     50.00            1        50.00
+                         1                        1     50.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                  Cumulative    Cumulative
+                           hematuria    Frequency    Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           0                    1     50.00            1        50.00
+                           1                    1     50.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                         hemodialysis    Frequency    Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         0                       1     33.33            1        33.33
+                         1                       2     66.67            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                 Cumulative    Cumulative
+                            long_qt    Frequency    Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            1                  2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                          proteinuria    Frequency    Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          1                      2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                      Cumulative    Cumulative
+                      pulmonary_fibrosis    Frequency    Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      0                             1     33.33            1        33.33
+                      1                             2     66.67            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                        Cumulative    Cumulative
+                    pulmonary_hypertension    Frequency    Percent     Frequency      Percent
+                    -------------------------------------------------------------------------------
+                    0                                 1     50.00            1        50.00
+                    1                                 1     50.00            2       100.00
+
+                                                 Frequency Missing = 5
+                                                       kid20 freq                  05:13 Tuesday, December 1, 2026     3
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                        cardiomyopathy    Frequency    Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        1                         2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                        Cumulative    Cumulative
+                    chronic_kidney_disease    Frequency    Percent     Frequency      Percent
+                    -------------------------------------------------------------------------------
+                    1                                 2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                          dysrhythmia    Frequency    Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          1                      3    100.00            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                    Cumulative    Cumulative
+                         heart_failure    Frequency    Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                         1                        2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                  Cumulative    Cumulative
+                           hematuria    Frequency    Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           1                    2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                         hemodialysis    Frequency    Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         1                       3    100.00            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                 Cumulative    Cumulative
+                            long_qt    Frequency    Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            1                  2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                          proteinuria    Frequency    Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          1                      2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                      Cumulative    Cumulative
+                      pulmonary_fibrosis    Frequency    Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      1                             3    100.00            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                        Cumulative    Cumulative
+                    pulmonary_hypertension    Frequency    Percent     Frequency      Percent
+                    -------------------------------------------------------------------------------
+                    1                                 2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+                                                     adults19 freq                 05:13 Tuesday, December 1, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                               Cumulative    Cumulative
+                              sex    Frequency    Percent     Frequency      Percent
+                              ------------------------------------------------------------
+                              F              2     28.57            2        28.57
+                              M              5     71.43            7       100.00
+
+                                                                Cumulative    Cumulative
+                             race     Frequency    Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             Asian            2     28.57            2        28.57
+                             Black            4     57.14            6        85.71
+                             White            1     14.29            7       100.00
+
+                                                               Cumulative    Cumulative
+                             age     Frequency    Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             0-17            4     57.14            4        57.14
+                             18+             3     42.86            7       100.00
+
+                                                                    Cumulative    Cumulative
+                        cardiomyopathy    Frequency    Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        0                         2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                        Cumulative    Cumulative
+                    chronic_kidney_disease    Frequency    Percent     Frequency      Percent
+                    -------------------------------------------------------------------------------
+                    0                                 2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                          dysrhythmia    Frequency    Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          0                      2     66.67            2        66.67
+                          1                      1     33.33            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                    Cumulative    Cumulative
+                         heart_failure    Frequency    Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                         0                        1     50.00            1        50.00
+                         1                        1     50.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                  Cumulative    Cumulative
+                           hematuria    Frequency    Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           0                    1     50.00            1        50.00
+                           1                    1     50.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                         hemodialysis    Frequency    Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         0                       1     33.33            1        33.33
+                         1                       2     66.67            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                 Cumulative    Cumulative
+                            long_qt    Frequency    Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            1                  2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                          proteinuria    Frequency    Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          1                      2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                      Cumulative    Cumulative
+                      pulmonary_fibrosis    Frequency    Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      0                             1     33.33            1        33.33
+                      1                             2     66.67            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                        Cumulative    Cumulative
+                    pulmonary_hypertension    Frequency    Percent     Frequency      Percent
+                    -------------------------------------------------------------------------------
+                    0                                 1     50.00            1        50.00
+                    1                                 1     50.00            2       100.00
+
+                                                 Frequency Missing = 5
+                                                     adults20 freq                 05:13 Tuesday, December 1, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                                    Cumulative    Cumulative
+                        cardiomyopathy    Frequency    Percent     Frequency      Percent
+                        -----------------------------------------------------------------------
+                        1                         2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                        Cumulative    Cumulative
+                    chronic_kidney_disease    Frequency    Percent     Frequency      Percent
+                    -------------------------------------------------------------------------------
+                    1                                 2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                          dysrhythmia    Frequency    Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          1                      3    100.00            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                    Cumulative    Cumulative
+                         heart_failure    Frequency    Percent     Frequency      Percent
+                         ----------------------------------------------------------------------
+                         1                        2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                  Cumulative    Cumulative
+                           hematuria    Frequency    Percent     Frequency      Percent
+                           ------------------------------------------------------------------
+                           1                    2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                         hemodialysis    Frequency    Percent     Frequency      Percent
+                         ---------------------------------------------------------------------
+                         1                       3    100.00            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                 Cumulative    Cumulative
+                            long_qt    Frequency    Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            1                  2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                   Cumulative    Cumulative
+                          proteinuria    Frequency    Percent     Frequency      Percent
+                          --------------------------------------------------------------------
+                          1                      2    100.00            2       100.00
+
+                                                 Frequency Missing = 5
+
+                                                                      Cumulative    Cumulative
+                      pulmonary_fibrosis    Frequency    Percent     Frequency      Percent
+                      ---------------------------------------------------------------------------
+                      1                             3    100.00            3       100.00
+
+                                                 Frequency Missing = 4
+
+                                                                        Cumulative    Cumulative
+                    pulmonary_hypertension    Frequency    Percent     Frequency      Percent
+                    -------------------------------------------------------------------------------
+                    1                                 2    100.00            2       100.00
+
+                                                 Frequency Missing = 5

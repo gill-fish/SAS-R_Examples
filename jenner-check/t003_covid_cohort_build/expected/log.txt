@@ -1,0 +1,701 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* environment setup: small stand-ins for the TriNetX extracts the script reads from the author's `peter` library (30 synthetic patients, same column names) */
+5          libname peter '.';
+NOTE: Library PETER assigned path=..
+6
+7          data peter.diagn;
+8            length patient_num $5 dx_code $8 dx_name $30 dx_date_shifted $10;
+9            infile datalines dlm='|' dsd truncover;
+10           input patient_num dx_code dx_date_shifted;
+11           dx_name = 'diagnosis';
+12           dx_date = input(dx_date_shifted, yymmdd10.);
+13           format dx_date date9.;
+14           datalines;
+82         ;
+83         run;
+NOTE: DATA PETER.DIAGN
+
+NOTE: Processing inline DATALINES (67 lines)
+
+NOTE: The data set PETER.DIAGN has 67 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+84
+85         data peter.immun;
+86           length patient_num $5 immune_date_shifted $10 immunization_name $40 imm_product $40 mfg_title $20 immnztn_status_c $12;
+87           infile datalines dlm='|' dsd truncover;
+88           input patient_num immune_date_shifted immunization_name imm_product mfg_title immnztn_status_c;
+89           datalines;
+138        ;
+139        run;
+NOTE: DATA PETER.IMMUN
+
+NOTE: Processing inline DATALINES (48 lines)
+
+NOTE: The data set PETER.IMMUN has 48 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+140
+141        data peter.lifestyle;
+142          length patient_num $5 tobacco_user_c 8 tobacco_user_name $10;
+143          infile datalines dlm='|' dsd truncover;
+144          input patient_num tobacco_user_c tobacco_user_name;
+145          datalines;
+176        ;
+177        run;
+NOTE: DATA PETER.LIFESTYLE
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set PETER.LIFESTYLE has 30 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+178
+179        data peter.avg_vitals;
+180          length patient_num $5 meanBMI 8;
+181          infile datalines dlm='|' dsd truncover;
+182          input patient_num meanBMI;
+183          datalines;
+214        ;
+215        run;
+NOTE: DATA PETER.AVG_VITALS
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set PETER.AVG_VITALS has 30 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+216
+217        data peter.demog3;
+218          length patient_num $5 birth_date_shifted $10 death_d $10 race $30 sex $6;
+219          infile datalines dlm='|' dsd truncover;
+220          input patient_num birth_date_shifted death_d race sex;
+221          datalines;
+252        ;
+253        run;
+NOTE: DATA PETER.DEMOG3
+
+NOTE: Processing inline DATALINES (30 lines)
+
+NOTE: The data set PETER.DEMOG3 has 30 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+254
+255        /*
+256           Written by: Ryan Gallagher
+257           Edited for the purpose of sample presentation on 4/26/2023
+258        */
+259
+260        /*
+261           For my consulting class, we did a roleplay project where we'd be assigned as a PhD, Data Analyst, or PI. This was my
+262           project where I was assigned as the Data Analyst.
+263
+264           The PI wanted to look at "The Effect of mRNA COVID-19 vaccine in Adult Type 2 Diabetics on COVID-19 180-Day Reinfection". Data was
+265           pulled from the TriNetX database where we got ~8,000 raw observations. This file shows my data cleaning and manipulation (using
+266           SAS) to filter exactly which patients were relevant to this question.
+267
+268           The population of Adult Type 2 diabetics were filtered through TriNetX before pulling, but the question of "reinfection" meant we had
+269           to find individuals who:
+270        	a. Had COVID, then got the mRNA vaccine, then got COVID again.
+271        		-> AND got their full vaccination (2 doses needed for full vaccination)
+272        	b. Had COVID, did NOT get the mRNA vaccine but GOT the flu vaccine, then got COVID again
+273        		-> This is for the purpose of setting a "time 0" for a contrasting group to those who got the mRNA vaccine
+274        	c. Had a diagnosis within our follow-up period ('01JAN2021' - '31DEC2022')
+275
+276           This cohort was formed. We were also interested in looking at comorbidities - so this code merges this cohort with data
+277           relating to demographics, smoking habits, and hypertension.
+278        */
+279        /*-------------------------------------------------------------------------------------------------------------------------------------------*/
+280        /*-------------------------------------------------------------------------------------------------------------------------------------------*/
+281        /*-------------------------------------------------------------------------------------------------------------------------------------------*/
+282
+283
+284        /*
+285           To be included, a patient needs to have: Type 2 Diabetes
+286           and a covid positive result between Jan 1 2021 and Dec 31 2022
+287           and either a flu vaccination or covid vaccination
+288            (does covid have to be before the vaccine? - YES)
+289            (START AT SECOND DOSE DATE OR FLU DATE)
+290
+291           Outcome is:
+292           Reinfection after 180 days post 2nd dose or flu dose.
+293        */
+294
+295        /* This is a powerful macro for writing frequency tables. I also assign the library "peter" which is the name of this project's PI. */
+296        /* %include 'yamgast1.sas';  -- author's frequency-table macro, only needed by the %yamgast report at the end of the file, which is not part of this bundle */
+297        libname peter ".";
+NOTE: Library PETER assigned path=..
+298
+299
+300        /* ---------------- T2DM Patients W/ COVID INFECTION & DATE OF INFECTION BTWN 01/01/21 and 12/31/2022----------------*/
+301        data cohort_dx;
+302            set peter.diagn;
+303            by patient_num;
+304
+305            /* This is the COVID-19 diagnosis code in our set */
+306            if dx_code = 'U07.1';
+307
+308            drop dx_name dx_date_shifted;
+309
+310            /* Filtering by date */
+311            if dx_date < '01JAN2021'd then delete;
+312            if dx_date > '31DEC2022'd then delete;
+313        run;
+NOTE: DATA WORK.COHORT_DX
+
+
+NOTE: There were 67 observations read from the data set PETER.DIAGN.
+NOTE: The data set WORK.COHORT_DX has 60 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+314
+315        /* Deleting duplicate entries of patient_number (Identifier) and dx_date (date of diagnosis) */
+316        proc sort data=cohort_dx out=cohort_dx NODUPKEY;
+317            by patient_num dx_date;
+318        run;
+NOTE: PROC SORT data=WORK.COHORT_DX
+
+NOTE: There were 60 observations read from the data set WORK.COHORT_DX.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.COHORT_DX has 60 observations and 3 variables.
+NOTE: PROC SORT statement used.
+319
+320        /* This is a slick way to make an array - now each individual patient has columns that identify each date of COVID19 diagnosis */
+321        proc transpose data=cohort_dx out=cohort_dx
+322            prefix=dx_date_;
+323            by patient_num;
+324            var dx_date;
+325        run;
+NOTE: PROC TRANSPOSE data=WORK.COHORT_DX
+
+NOTE: The data set WORK.COHORT_DX has 30 observations and 4 variables.
+326
+327        /* ---------------------------------------------------------------------------------------*/
+328
+329        /* ------------------------------  Find Flu Vaccine ------------------------- ------------*/
+330
+331        /* We have immunization records from TriNetX which we call here */
+332        data immun;
+333            set peter.immun;
+334
+335            /* Date formatting (preference) */
+336            imm_date = input(immune_date_shifted, yymmdd10.);
+337            format imm_date date9.;
+338
+339            /* All flu vaccines in our data started with 'INFLUENZA', so I called only these */
+340            where immunization_name like 'INFLUENZA%';
+341
+342            /* Since we only care about immunizations after an infection, this is a quick way to rid entries early */
+343            if imm_date < '01JAN2021'd then delete;
+344            rename imm_date = flu_date;
+345        run;
+NOTE: DATA WORK.IMMUN
+
+
+NOTE: There were 12 observations read from the data set PETER.IMMUN.
+      WHERE immunization_name like 'INFLUENZA%';
+NOTE: The data set WORK.IMMUN has 12 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+346
+347
+348        data immun;
+349            set immun;
+350            flu = 1;
+351            keep patient_num flu_date flu immnztn_status_c;
+352        run;
+NOTE: DATA WORK.IMMUN
+
+
+NOTE: There were 12 observations read from the data set WORK.IMMUN.
+NOTE: The data set WORK.IMMUN has 12 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+353
+354
+355        proc sort data=immun out=immun NODUPKEY;
+356            by patient_num flu_date;
+357        run;
+NOTE: PROC SORT data=WORK.IMMUN
+
+NOTE: There were 12 observations read from the data set WORK.IMMUN.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.IMMUN has 12 observations and 4 variables.
+NOTE: PROC SORT statement used.
+358
+359        proc transpose data=immun out=cohort_flu
+360            prefix=flu_date_;
+361            by patient_num;
+362            var flu_date;
+363        run;
+NOTE: PROC TRANSPOSE data=WORK.IMMUN
+
+NOTE: The data set WORK.COHORT_FLU has 12 observations and 3 variables.
+364
+365        /* Routine steps above, we now have unique patient_numbers with the dates of their flu vaccine */
+366        data cohort_flu;
+367            merge cohort_flu immun;
+368            by patient_num;
+369            drop flu_date _NAME_;
+370        run;
+NOTE: DATA WORK.COHORT_FLU
+
+
+NOTE: There were 12 observations read from the data set WORK.COHORT_FLU.
+NOTE: There were 12 observations read from the data set WORK.IMMUN.
+NOTE: The data set WORK.COHORT_FLU has 12 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+371
+372
+373        /* ----------------------------------------------------------*/
+374        /* ------------------- FIND COVID VACCINE STUFF -------------*/
+375        /* ----------------------------------------------------------*/
+376
+377        /*
+378           Lots of data cleaning here - for mRNA, I chose only to look at Pfizer and Moderna. These were input
+379           in 3-4 different ways, so here I'm just making them all common identifiers for each respective vaccine.
+380        */
+381
+382        data covid;
+383            set peter.immun;
+384
+385            imm_date = input(immune_date_shifted, yymmdd10.);
+386            format imm_date date9.;
+387
+388            if imm_product = "Modernna COVID-19 Vaccine" then imm_product = "Moderna COVID-19 Vaccine";
+389            if mfg_title="Pfizer" then mfg_title="PFIZER";
+390
+391            if imm_product="COVID-19 mRNA LNP-S PF (Moderna) vaccine" then imm_product="Moderna COVID-19 Vaccine";
+392            if imm_product="COVID-19 mRNA LNP-S PF (Pfizer) vaccine" then imm_product="Pfizer-BioNTech COVID-19 Vacc";
+393
+394            if mfg_title="PFIZER" | mfg_title="MODERNA US, INC." |
+395                imm_product="COVID-19 mRNA LNP-S PF (Moderna) vaccine" |
+396                imm_product="COVID-19 mRNA LNP-S PF (Pfizer) vaccine" |
+397                imm_product="Moderna COVID-19 Vaccine" |
+398                imm_product="Pfizer" |
+399                imm_product="Pfizer-BioNTech COVID-19 Vacc";
+400
+401            if mfg_title="NA" & imm_product="NA" then delete;
+402            if mfg_title="PFIZER" & imm_product="NA" then imm_product="Pfizer-BioNTech COVID-19 Vacc";
+403            if mfg_title="MODERNA US, INC." & imm_product="NA" then imm_product="Moderna COVID-19 Vaccine";
+404            if mfg_title="NA" & imm_product="Moderna COVID-19 Vaccine" then mfg_title="MODERNA US, INC.";
+405            if mfg_title="NA" & imm_product="Pfizer-BioNTech COVID-19 Vacc" then mfg_title="PFIZER";
+406        run;
+NOTE: DATA WORK.COVID
+
+
+NOTE: There were 48 observations read from the data set PETER.IMMUN.
+NOTE: The data set WORK.COVID has 36 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+407
+408        /* This is creating a cohort similar to what was done in the flu set. */
+409
+410        data covid;
+411            set covid;
+412
+413            if imm_date < '01JAN2021'd then delete;
+414            if imm_date > '31DEC2022'd then delete;
+415
+416            rename imm_date = covid_vacc_date;
+417            if mfg_title = "MODERNA US, INC." then moderna=1;
+418            else moderna=0;
+419            if mfg_title = "PFIZER" then pfizer=1;
+420            else pfizer=0;
+421        run;
+NOTE: DATA WORK.COVID
+
+
+NOTE: There were 36 observations read from the data set WORK.COVID.
+NOTE: The data set WORK.COVID has 36 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+422
+423        proc sort data=covid out=covid nodupkey;
+424            by patient_num covid_vacc_date;
+425        run;
+NOTE: PROC SORT data=WORK.COVID
+
+NOTE: There were 36 observations read from the data set WORK.COVID.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.COVID has 36 observations and 9 variables.
+NOTE: PROC SORT statement used.
+426
+427        proc transpose data=covid out=covid_vacc prefix=_covid_vacc_date;
+428            by patient_num;
+429            var covid_vacc_date;
+430        run;
+NOTE: PROC TRANSPOSE data=WORK.COVID
+
+NOTE: The data set WORK.COVID_VACC has 18 observations and 4 variables.
+431
+432        data covid_vacc;
+433            set covid_vacc;
+434
+435            rename _covid_vacc_date2 = scnd_covid_dose;
+436            keep patient_num _covid_vacc_date2;
+437        run;
+NOTE: DATA WORK.COVID_VACC
+
+
+NOTE: There were 18 observations read from the data set WORK.COVID_VACC.
+NOTE: The data set WORK.COVID_VACC has 18 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+438
+439
+440        /* ----------------------------------- form cohort -------------------------------- */
+441
+442
+443        /* We now can merge all the created datasets - COVID-19 diagnosis + flu vaccine info + covid vaccine info. */
+444        data cohort;
+445            merge cohort_dx cohort_flu covid_vacc;
+446            by patient_num;
+447
+448            drop _NAME_;
+449        run;
+NOTE: DATA WORK.COHORT
+
+
+NOTE: There were 30 observations read from the data set WORK.COHORT_DX.
+NOTE: There were 12 observations read from the data set WORK.COHORT_FLU.
+NOTE: There were 18 observations read from the data set WORK.COVID_VACC.
+NOTE: The data set WORK.COHORT has 30 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+450
+451        /* Now we'd like to find the soonest COVID-19 diagnosis after their respective vaccines (depending on if they're in the flu only or COVID group) */
+452
+453        data cohort;
+454            set cohort;
+455
+456            if not missing(dx_date_1) & not missing(dx_date_2);
+457
+458            /* I'll be using arrays here over a for loop */
+459            *array covid_vacc{*} _covid_vacc_date:;
+460            array flu_date{*} flu_date:;
+461            array dx_date{*} dx_date_:;
+462
+463            soonest_dx_after_vacc = .;
+464            found=0;
+465
+466             /* Get soonest dx_date after their second covid vacc */
+467            if not missing(scnd_covid_dose) then do i=1 to dim(dx_date);
+468                if not missing(dx_date[i]) then do;
+469
+470                    if dx_date[i] > scnd_covid_dose and (soonest_dx_after_vacc=. or dx_date[i] < soonest_dx_after_vacc) then do;
+471                        soonest_dx_after_vacc = dx_date[i];
+472                        found_covid=1;
+473                    end;
+474                end;
+475            end;
+476
+477            i=.;
+478            format soonest_dx_after_vacc date9.;
+479
+480            /* I decide to call the COVID vacc group the 'intervention group' and the flu group the 'control' group. I make two variables when I could've made just one. */
+481            if not missing(scnd_covid_dose) & min(of dx_date{*}) < scnd_covid_dose then intervention=1;
+482            else intervention=0;
+483
+484            if missing(scnd_covid_dose) & flu = 1 then control=1;
+485            else control=0;
+486
+487            /* Some error checking */
+488            if control=0 & intervention=0 then delete;
+489
+490            /* Get soonest dx_date after their flu shot */
+491            if control=1 then do i=1 to dim(dx_date);
+492                if not missing(dx_date[i]) then do;
+493                    if dx_date[i] > min(of flu_date{*}) and (soonest_dx_after_vacc=. or dx_date[i] < soonest_dx_after_vacc) then do;
+494                        soonest_dx_after_vacc = dx_date[i];
+495                        found_flu=1;
+496                    end;
+497                end;
+498            end;
+499
+500            if control=1 and found_flu=. then delete;
+501
+502            format flu_dose_d date9.;
+503            drop i;
+504        run;
+NOTE: DATA WORK.COHORT
+
+
+NOTE: There were 30 observations read from the data set WORK.COHORT.
+NOTE: The data set WORK.COHORT has 30 observations and 14 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+505
+506        /* Keep only variables on intrest */
+507        data cohort;
+508            set cohort;
+509            keep patient_num scnd_covid_dose soonest_dx_after_vacc intervention control flu_dose_d;
+510        run;
+NOTE: DATA WORK.COHORT
+
+
+NOTE: There were 30 observations read from the data set WORK.COHORT.
+NOTE: The data set WORK.COHORT has 30 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+511
+512
+513        /*---------------------------------------------------------------------*/
+514        /*------------------------ Merge to include variables -----------------*/
+515        /*---------------------------------------------------------------------*/
+516
+517        /* Missing soonest_dx_after_vacc means they didnt get reinfected */
+518        /* Need age, gender, BMI, hypertension, and smoking */
+519
+520        /* This section goes through formatting and merging the datasets of intrest. */
+521
+522        /* --- Hypertension --- */
+523        data hypertension;
+524            set peter.diagn;
+525            by patient_num;
+526
+527            where dx_code like 'I10%';
+528        run;
+NOTE: DATA WORK.HYPERTENSION
+
+
+NOTE: There were 7 observations read from the data set PETER.DIAGN.
+      WHERE dx_code like 'I10%';
+NOTE: The data set WORK.HYPERTENSION has 7 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+529
+530        proc sort data=hypertension out=hypertension nodupkey;
+531            by patient_num dx_code;
+532        run;
+NOTE: PROC SORT data=WORK.HYPERTENSION
+
+NOTE: There were 7 observations read from the data set WORK.HYPERTENSION.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.HYPERTENSION has 7 observations and 5 variables.
+NOTE: PROC SORT statement used.
+533
+534        data hypertension;
+535            set hypertension;
+536            TEMPhypertension=1;
+537            keep patient_num TEMPhypertension;
+538        run;
+NOTE: DATA WORK.HYPERTENSION
+
+
+NOTE: There were 7 observations read from the data set WORK.HYPERTENSION.
+NOTE: The data set WORK.HYPERTENSION has 7 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+539        /* ----------------------*/
+540
+541        /* ---- Smoking ---------*/
+542
+543        proc sort data=peter.lifestyle out=smoking NODUPKEY;
+544            by patient_num;
+545        run;
+NOTE: PROC SORT data=PETER.LIFESTYLE
+
+NOTE: There were 30 observations read from the data set PETER.LIFESTYLE.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.SMOKING has 30 observations and 3 variables.
+NOTE: PROC SORT statement used.
+546
+547        data smoking;
+548            set SMOKING;
+549            keep patient_num tobacco_user_c tobacco_user_name;
+550        run;
+NOTE: DATA WORK.SMOKING
+
+
+NOTE: There were 30 observations read from the data set WORK.SMOKING.
+NOTE: The data set WORK.SMOKING has 30 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+551
+552        /* ------------------------*/
+553
+554        /* -------- BMI  ----------*/
+555        /* Here, we assign categorical groups based on BMI value */
+556
+557        data obesity;
+558            set peter.avg_vitals;
+559
+560            length BMI $12;
+561            if missing(meanBMI) then BMI='';
+562            else if meanBMI < 18.5 then BMI = 'Underweight';
+563            else if 18.5 <= meanBMI <= 24.9 then BMI = 'Normal';
+564            else if 24.9 < meanBMI <= 29.9 then BMI = 'Overweight';
+565            else if 29.9 < meanBMI then BMI = 'Obese';
+566
+567            keep patient_num meanBMI BMI;
+568        run;
+NOTE: DATA WORK.OBESITY
+
+
+NOTE: There were 30 observations read from the data set PETER.AVG_VITALS.
+NOTE: The data set WORK.OBESITY has 30 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+569
+570        /* ------- demographics ----- */
+571
+572        proc sort data=peter.demog3 out=demog nodupkey;
+573            by patient_num;
+574        run;
+NOTE: PROC SORT data=PETER.DEMOG3
+
+NOTE: There were 30 observations read from the data set PETER.DEMOG3.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.DEMOG has 30 observations and 5 variables.
+NOTE: PROC SORT statement used.
+575
+576        /* --------------------------- */
+577
+578
+579        /* ----------- MERGED ---------*/
+580
+581        /* This set has our cohort of intrest. It's about 500 observations with 60% in the COVID group. */
+582        /* For some of the assigned analysis, this is where I made new variables. */
+583
+584        data master;
+585            merge cohort(in=coh) hypertension smoking obesity demog;
+586            by patient_num;
+587
+588            if coh;
+589
+590            /* Create an AGE variable */
+591            b_day = input(birth_date_shifted, yymmdd10.);
+592            if not missing(soonest_dx_after_vacc) then age = year(soonest_dx_after_vacc) - year(b_day);
+593            else age=year(scnd_covid_dose) - year(b_day);
+594
+595            /* Format the death_day */
+596            death_day = input(death_d, yymmdd10.);
+597            format death_day date9.;
+598
+599            drop b_day death_d;
+600        run;
+NOTE: DATA WORK.MASTER
+
+
+NOTE: There were 30 observations read from the data set WORK.COHORT.
+NOTE: There were 7 observations read from the data set WORK.HYPERTENSION.
+NOTE: There were 30 observations read from the data set WORK.SMOKING.
+NOTE: There were 30 observations read from the data set WORK.OBESITY.
+NOTE: There were 30 observations read from the data set WORK.DEMOG.
+NOTE: The data set WORK.MASTER has 30 observations and 16 variables.
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+601
+602        proc sort data=master out=master NODUPKEY;
+603            by patient_num;
+604        run;
+NOTE: PROC SORT data=WORK.MASTER
+
+NOTE: There were 30 observations read from the data set WORK.MASTER.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.MASTER has 30 observations and 16 variables.
+NOTE: PROC SORT statement used.
+605
+606        data master;
+607            set master;
+608
+609            /*
+610               This is where I create the binary 'Reinfection' outcome (our primary outcome of intrest). It's created such that
+611               if the time between the repsecitve vaccination date and the reinfection day is LESS THAN 180 days, then reinfection=1.
+612               Else, reinfection=0
+613            */
+614
+615            if missing(soonest_dx_after_vacc) then reinfectionTEMP_180=0;
+616            if not missing(soonest_dx_after_vacc) & intervention=1 then time_to_reinf = intck('days', scnd_covid_dose, soonest_dx_after_vacc);
+617            if not missing(soonest_dx_after_vacc) & control=1 then time_to_reinf = intck('days', flu_dose_d, soonest_dx_after_vacc);
+618
+619            if not missing(time_to_reinf) & time_to_reinf < 180 then reinfectionTEMP_180 = 1;
+620            else if not missing(time_to_reinf) & time_to_reinf >= 180 then reinfectionTEMP_180=0;
+621
+622            /* I spend some lines renaming groups for the sake of organization and clairity */
+623            if intervention=1 then group="covid vaccination";
+624            else group="flu vaccination";
+625
+626            rename tobacco_user_name = tobacco;
+627            rename death_day = death_d;
+628        run;
+NOTE: DATA WORK.MASTER
+
+
+NOTE: There were 30 observations read from the data set WORK.MASTER.
+NOTE: The data set WORK.MASTER has 30 observations and 19 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+629
+630        data master;
+631            set master;
+632
+633            if reinfectionTEMP_180=1 then reinfection_180="Yes";
+634            else if reinfectionTEMP_180=0 then reinfection_180="No";
+635
+636            if TEMPhypertension=1 then hypertension="Yes";
+637            else if missing(TEMPhypertension) then hypertension="No";
+638
+639            if tobacco = "NA" | tobacco = "Passive" then tobacco="Never";
+640
+641            if not missing(time_to_reinf) then reinfection=1;
+642            else reinfection=0;
+643
+644            /*
+645        	I wanted to fit a Chi-Squared test, so I had to combine categories to avoid low cell counts
+646            */
+647            if race="Asian" | race="Multiracial" | race="Native Hawaiian or Other Pa" |
+648                race="American Indian or Alaska N" then race="Black or Other";
+649
+650            if race = "Black or African American" | race="Other" then race="Black or Other";
+651
+652            if death_d > '31DEC2022'd then death=0 & death_d = 'NA';
+653
+654            /*
+655        	My professor assigned us to do some Survival Analysis and fit a Kaplain Meier curve with a Cox Regression.
+656        	This section is for that analysis (which I did in R)
+657            */
+658
+659            /* DEC 31st 2022 is the last day */
+660            if (control=1 & death=1) then time = intck('days', flu_dose_d, death_d);
+661            if (control=1  & death=0) then time = intck('days',flu_dose_d, '31DEC2022'd);
+662
+663            if (intervention=1 & death=1) then time = intck('days', scnd_covid_dose, death_d);
+664            if (intervention=1 & death=0) then time = intck('days',scnd_covid_dose, '31DEC2022'd);
+665
+666
+667        run;
+NOTE: DATA WORK.MASTER
+
+
+NOTE: There were 30 observations read from the data set WORK.MASTER.
+NOTE: The data set WORK.MASTER has 30 observations and 24 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
