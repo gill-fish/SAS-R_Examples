@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_covid_cohort_build",
+  "source_file": "COVID_project.sas",
+  "source_blob_sha": "6f779b191a1128a00ca8a31fb42f625b031a238b",
+  "source_commit": "4d68ae1c4b9477e62ea334727c04d87f4172fba2",
+  "notes": "Cohort construction from the start of COVID_project.sas through the master table (stops before the PROC GENMOD / export / %yamgast report); 30 synthetic patients in the autoexec; only the libname path changed and the %include of yamgast1.sas left out."
+}

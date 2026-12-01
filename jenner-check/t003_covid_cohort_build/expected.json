@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01T05:13:05.613958Z",
+  "_captured_run_id": "r_4f5c7b9f42484c0e970abe7dc4bf4996",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PETER.DIAGN has 67 observations and 5 variables.",
+    "NOTE: The data set WORK.COVID_VACC has 18 observations and 4 variables.",
+    "NOTE: The data set WORK.MASTER has 30 observations and 24 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,580 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* environment setup: library, helper macro and format the script expects from the author's session */
+5          libname scd '.';
+NOTE: Library SCD assigned path=..
+6
+7          %macro _count(list);
+8            %sysfunc(countw(&list))
+9          %mend _count;
+10
+11         proc format;
+12           value age low-<18='0-17' 18-high='18+';
+13         run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT age defined (2 ranges).
+14
+15         data scd.cardiomyopathy;
+16           input patient_id cardiomyopathy cardiomyopathy_d :date9.;
+17           format cardiomyopathy_d date9.;
+18           datalines;
+22         ;
+23         run;
+NOTE: DATA SCD.CARDIOMYOPATHY
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set SCD.CARDIOMYOPATHY has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24
+25         data scd.chronic_kidney_disease;
+26           input patient_id chronic_kidney_disease chronic_kidney_disease_d :date9.;
+27           format chronic_kidney_disease_d date9.;
+28           datalines;
+32         ;
+33         run;
+NOTE: DATA SCD.CHRONIC_KIDNEY_DISEASE
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set SCD.CHRONIC_KIDNEY_DISEASE has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+34
+35         data scd.dysrhythmia;
+36           input patient_id dysrhythmia dysrhythmia_d :date9.;
+37           format dysrhythmia_d date9.;
+38           datalines;
+43         ;
+44         run;
+NOTE: DATA SCD.DYSRHYTHMIA
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set SCD.DYSRHYTHMIA has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+45
+46         data scd.heart_failure;
+47           input patient_id heart_failure heart_failure_d :date9.;
+48           format heart_failure_d date9.;
+49           datalines;
+53         ;
+54         run;
+NOTE: DATA SCD.HEART_FAILURE
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set SCD.HEART_FAILURE has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+55
+56         data scd.hematuria;
+57           input patient_id hematuria hematuria_d :date9.;
+58           format hematuria_d date9.;
+59           datalines;
+63         ;
+64         run;
+NOTE: DATA SCD.HEMATURIA
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set SCD.HEMATURIA has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+65
+66         data scd.hemodialysis;
+67           input patient_id hemodialysis hemodialysis_d :date9.;
+68           format hemodialysis_d date9.;
+69           datalines;
+74         ;
+75         run;
+NOTE: DATA SCD.HEMODIALYSIS
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set SCD.HEMODIALYSIS has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+76
+77         data scd.long_qt;
+78           input patient_id long_qt long_qt_d :date9.;
+79           format long_qt_d date9.;
+80           datalines;
+84         ;
+85         run;
+NOTE: DATA SCD.LONG_QT
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set SCD.LONG_QT has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+86
+87         data scd.proteinuria;
+88           input patient_id proteinuria proteinuria_d :date9.;
+89           format proteinuria_d date9.;
+90           datalines;
+94         ;
+95         run;
+NOTE: DATA SCD.PROTEINURIA
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set SCD.PROTEINURIA has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+96
+97         data scd.pulmonary_fibrosis;
+98           input patient_id pulmonary_fibrosis pulmonary_fibrosis_d :date9.;
+99           format pulmonary_fibrosis_d date9.;
+100          datalines;
+105        ;
+106        run;
+NOTE: DATA SCD.PULMONARY_FIBROSIS
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set SCD.PULMONARY_FIBROSIS has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+107
+108        data scd.pulmonary_hypertension;
+109          input patient_id pulmonary_hypertension pulmonary_hypertension_d :date9.;
+110          format pulmonary_hypertension_d date9.;
+111          datalines;
+115        ;
+116        run;
+NOTE: DATA SCD.PULMONARY_HYPERTENSION
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set SCD.PULMONARY_HYPERTENSION has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+117
+118        data scd.kids19;
+119          input patient_id sex $ race $ age last19_d :date9. last20_d :date9.;
+120          format last19_d last20_d date9.;
+121          datalines;
+129        ;
+130        run;
+NOTE: DATA SCD.KIDS19
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set SCD.KIDS19 has 7 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+131
+132        data scd.kids20;
+133          input patient_id sex $ race $ age last19_d :date9. last20_d :date9.;
+134          format last19_d last20_d date9.;
+135          datalines;
+143        ;
+144        run;
+NOTE: DATA SCD.KIDS20
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set SCD.KIDS20 has 7 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+145
+146        data scd.adults19;
+147          input patient_id sex $ race $ age last19_d :date9. last20_d :date9.;
+148          format last19_d last20_d date9.;
+149          datalines;
+157        ;
+158        run;
+NOTE: DATA SCD.ADULTS19
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set SCD.ADULTS19 has 7 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+159
+160        data scd.adults20;
+161          input patient_id sex $ race $ age last19_d :date9. last20_d :date9.;
+162          format last19_d last20_d date9.;
+163          datalines;
+171        ;
+172        run;
+NOTE: DATA SCD.ADULTS20
+
+NOTE: Processing inline DATALINES (7 lines)
+
+NOTE: The data set SCD.ADULTS20 has 7 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+173
+174        data scd.transition19;
+175          input patient_id sex $ race $ age last19_d :date9. last20_d :date9.;
+176          format last19_d last20_d date9.;
+177          datalines;
+184        ;
+185        run;
+NOTE: DATA SCD.TRANSITION19
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set SCD.TRANSITION19 has 6 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+186
+187        data scd.transition20;
+188          input patient_id sex $ race $ age last19_d :date9. last20_d :date9.;
+189          format last19_d last20_d date9.;
+190          datalines;
+197        ;
+198        run;
+NOTE: DATA SCD.TRANSITION20
+
+NOTE: Processing inline DATALINES (6 lines)
+
+NOTE: The data set SCD.TRANSITION20 has 6 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+199
+200        /*
+201           Written by: Ryan Gallagher
+202           Edited for the purpose of sample presentation on 4/26/2023
+203        */
+204
+205
+206        /*
+207           This file matches diagnoses to individuals in an input cohort (defined in cohorts.sas)
+208           These diagnoses datasets assign each patient a binary outcome for the respective diagnosis (gotten from TriNetX EMR pulls)
+209           and a date of the diagnosis. These are to be merged to one large dataset with all outcomes.
+210        */
+211
+212
+213        data match;
+214            merge scd.cardiomyopathy(in=carmyo)
+215                scd.chronic_kidney_disease(in=ckd)
+216                scd.dysrhythmia(in=dys)
+217                scd.heart_failure(in=fail)
+218                scd.hematuria(in=hema)
+219                scd.hemodialysis(in=dial)
+220                scd.long_qt(in=qt)
+221                scd.proteinuria(in=prot)
+222                scd.pulmonary_fibrosis(in=pulfib)
+223                scd.pulmonary_hypertension(in=pulhyp)
+224                ;
+225            by patient_id;
+226
+227        run;
+NOTE: DATA WORK.MATCH
+
+
+NOTE: There were 3 observations read from the data set SCD.CARDIOMYOPATHY.
+NOTE: There were 3 observations read from the data set SCD.CHRONIC_KIDNEY_DISEASE.
+NOTE: There were 4 observations read from the data set SCD.DYSRHYTHMIA.
+NOTE: There were 3 observations read from the data set SCD.HEART_FAILURE.
+NOTE: There were 3 observations read from the data set SCD.HEMATURIA.
+NOTE: There were 4 observations read from the data set SCD.HEMODIALYSIS.
+NOTE: There were 3 observations read from the data set SCD.LONG_QT.
+NOTE: There were 3 observations read from the data set SCD.PROTEINURIA.
+NOTE: There were 4 observations read from the data set SCD.PULMONARY_FIBROSIS.
+NOTE: There were 3 observations read from the data set SCD.PULMONARY_HYPERTENSION.
+NOTE: The data set WORK.MATCH has 10 observations and 21 variables.
+NOTE: DATA elapsed:
+  wall  0.02 seconds
+  cpu   0.02 seconds
+228
+229        * Checking that all dates are properly formatted;
+230        proc contents data=match VARNUM;
+231        run;
+NOTE: PROC CONTENTS data=WORK.MATCH
+
+232
+233        /* Begin creating a macro that takes a dataset and a last_date */
+234        %macro d_match(base=, last=);
+235
+236        /* Take off library prefix - if base=scd.kids19 then nopref=kids19*/
+237        %let nopref = %scan(&base, -1);
+238        %put &nopref;
+239
+240
+241        /* Merge selected cohort with datasets */
+242        data &nopref._m;
+243            merge &base(in=invar) match;
+244            if invar;
+245        run;
+246
+247        /* Define a list to reference each dataset */
+248        %local list;
+249        %let list=cardiomyopathy chronic_kidney_disease dysrhythmia heart_failure
+250                  hematuria hemodialysis long_qt proteinuria pulmonary_fibrosis pulmonary_hypertension;
+251
+252        /* Check for date discrepancies. These new datasets will not be assigned to a library just yet. */
+253        data &nopref._m;
+254            set &nopref._m;
+255
+256            %do i=1 %to %_count(&list);
+257                %let diag=%scan(&list, &i);
+258
+259                if &diag._d > &last then do;
+260                    &diag.=0;
+261                    &diag._d=.;
+262            end;
+263          %end;
+264        run;
+265
+266        %mend;
+267
+268        /* Call macro to apply to different datasets, with different end dates */
+269        %d_match(base=scd.kids19, last=last19_d);
+kids19
+NOTE: DATA WORK.KIDS19_M
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 7 observations read from the data set SCD.KIDS19.
+NOTE: There were 10 observations read from the data set WORK.MATCH.
+NOTE: The data set WORK.KIDS19_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.KIDS19_M
+
+
+NOTE: There were 7 observations read from the data set WORK.KIDS19_M.
+NOTE: The data set WORK.KIDS19_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+270        %d_match(base=scd.kids20, last=last20_d);
+kids20
+NOTE: DATA WORK.KIDS20_M
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 7 observations read from the data set SCD.KIDS20.
+NOTE: There were 10 observations read from the data set WORK.MATCH.
+NOTE: The data set WORK.KIDS20_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.KIDS20_M
+
+
+NOTE: There were 7 observations read from the data set WORK.KIDS20_M.
+NOTE: The data set WORK.KIDS20_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+271        %d_match(base=scd.adults19, last=last19_d);
+adults19
+NOTE: DATA WORK.ADULTS19_M
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 7 observations read from the data set SCD.ADULTS19.
+NOTE: There were 10 observations read from the data set WORK.MATCH.
+NOTE: The data set WORK.ADULTS19_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.ADULTS19_M
+
+
+NOTE: There were 7 observations read from the data set WORK.ADULTS19_M.
+NOTE: The data set WORK.ADULTS19_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+272        %d_match(base=scd.adults20, last=last20_d);
+adults20
+NOTE: DATA WORK.ADULTS20_M
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 7 observations read from the data set SCD.ADULTS20.
+NOTE: There were 10 observations read from the data set WORK.MATCH.
+NOTE: The data set WORK.ADULTS20_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.ADULTS20_M
+
+
+NOTE: There were 7 observations read from the data set WORK.ADULTS20_M.
+NOTE: The data set WORK.ADULTS20_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+273        %d_match(base=scd.transition19, last=last19_d);
+transition19
+NOTE: DATA WORK.TRANSITION19_M
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 6 observations read from the data set SCD.TRANSITION19.
+NOTE: There were 10 observations read from the data set WORK.MATCH.
+NOTE: The data set WORK.TRANSITION19_M has 6 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.TRANSITION19_M
+
+
+NOTE: There were 6 observations read from the data set WORK.TRANSITION19_M.
+NOTE: The data set WORK.TRANSITION19_M has 6 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+274        %d_match(base=scd.transition20, last=last20_d);
+transition20
+NOTE: DATA WORK.TRANSITION20_M
+
+NOTE: MERGE statement used without BY variables. Performing positional merge (row 1 with row 1, etc.).
+
+NOTE: There were 6 observations read from the data set SCD.TRANSITION20.
+NOTE: There were 10 observations read from the data set WORK.MATCH.
+NOTE: The data set WORK.TRANSITION20_M has 6 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: DATA WORK.TRANSITION20_M
+
+
+NOTE: There were 6 observations read from the data set WORK.TRANSITION20_M.
+NOTE: The data set WORK.TRANSITION20_M has 6 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+275
+276
+277        /* Check frequency statistics for these new datasets (This can and should be macro'd)*/
+278        title 'kid19 freq';
+279        proc freq data=kids19_m;
+280            tables sex race age cardiomyopathy chronic_kidney_disease dysrhythmia heart_failure
+281                  hematuria hemodialysis long_qt proteinuria pulmonary_fibrosis pulmonary_hypertension;
+282            format age age.;
+283        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+284
+285        title 'kid20 freq';
+286        proc freq data=kids20_m;
+287            tables cardiomyopathy chronic_kidney_disease dysrhythmia heart_failure
+288                  hematuria hemodialysis long_qt proteinuria pulmonary_fibrosis pulmonary_hypertension;
+289        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+290
+291        title 'adults19 freq';
+292        proc freq data=adults19_m;
+293            tables sex race age cardiomyopathy chronic_kidney_disease dysrhythmia heart_failure
+294                  hematuria hemodialysis long_qt proteinuria pulmonary_fibrosis pulmonary_hypertension;
+295            format age age.;
+296        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+297
+298
+299        title 'adults20 freq';
+300        proc freq data=adults20_m;
+301            tables cardiomyopathy chronic_kidney_disease dysrhythmia heart_failure
+302                  hematuria hemodialysis long_qt proteinuria pulmonary_fibrosis pulmonary_hypertension;
+303        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+304
+305
+306        /* Write to SAS library when sufficient (This also could be macro'd)*/
+307        data scd.kids19_m;
+308            set kids19_m;
+309        run;
+NOTE: DATA SCD.KIDS19_M
+
+
+NOTE: There were 7 observations read from the data set WORK.KIDS19_M.
+NOTE: The data set SCD.KIDS19_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+310
+311        data scd.kids20_m;
+312            set kids20_m;
+313        run;
+NOTE: DATA SCD.KIDS20_M
+
+
+NOTE: There were 7 observations read from the data set WORK.KIDS20_M.
+NOTE: The data set SCD.KIDS20_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+314
+315        data scd.adults19_m;
+316            set adults19_m;
+317        run;
+NOTE: DATA SCD.ADULTS19_M
+
+
+NOTE: There were 7 observations read from the data set WORK.ADULTS19_M.
+NOTE: The data set SCD.ADULTS19_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+318
+319        data scd.adults20_m;
+320            set adults20_m;
+321        run;
+NOTE: DATA SCD.ADULTS20_M
+
+
+NOTE: There were 7 observations read from the data set WORK.ADULTS20_M.
+NOTE: The data set SCD.ADULTS20_M has 7 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+322
+323        data scd.transition19_m;
+324            set transition19_m;
+325        run;
+NOTE: DATA SCD.TRANSITION19_M
+
+
+NOTE: There were 6 observations read from the data set WORK.TRANSITION19_M.
+NOTE: The data set SCD.TRANSITION19_M has 6 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+326
+327        data scd.transition20_m;
+328            set transition20_m;
+329        run;
+NOTE: DATA SCD.TRANSITION20_M
+
+
+NOTE: There were 6 observations read from the data set WORK.TRANSITION20_M.
+NOTE: The data set SCD.TRANSITION20_M has 6 observations and 26 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+330
+331

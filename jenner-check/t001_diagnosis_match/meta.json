@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_diagnosis_match",
+  "source_file": "diagnosis_match.sas",
+  "source_blob_sha": "8176da12a09ad11badb74d74dc081eb71abddda0",
+  "source_commit": "4d68ae1c4b9477e62ea334727c04d87f4172fba2",
+  "notes": "Macro d_match run over six cohorts with ten diagnosis tables mocked in the autoexec (scd library, %_count helper and age. format supplied there); script.sas is the original file."
+}
